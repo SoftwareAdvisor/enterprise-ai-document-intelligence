@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Intelligence Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="9" y1="13" x2="15" y2="13"/>
+                    <line x1="9" y1="17" x2="13" y2="17"/>
+                </svg>
+                <span>DocIntel</span>
+            </div>
+            <button class="btn-icon sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+        </div>
+
+        <!-- Upload Zone -->
+        <div class="upload-section">
+            <div class="upload-zone" id="uploadZone">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <p class="upload-text">Drop files here or <span class="upload-link">browse</span></p>
+                <p class="upload-hint">PDF, Word, Excel, Markdown, HTML, CSV</p>
+                <input type="file" id="fileInput" hidden multiple accept=".pdf,.docx,.doc,.xlsx,.xls,.csv,.md,.markdown,.txt,.html,.htm">
+            </div>
+            <button class="btn-text" id="urlBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                Import from URL
+            </button>
+        </div>
+
+        <!-- Document List -->
+        <div class="doc-section">
+            <div class="section-header">
+                <h3>Documents</h3>
+                <span class="badge" id="docCount">0</span>
+            </div>
+            <div class="doc-list" id="docList">
+                <div class="doc-empty" id="docEmpty">
+                    <p>No documents yet</p>
+                    <p class="hint">Upload a file to get started</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div class="sidebar-footer">
+            <div class="status-item" id="llmStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">Checking LLM...</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Tab Bar -->
+        <div class="tab-bar">
+            <button class="tab active" data-tab="chat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                AI Chat
+            </button>
+            <button class="tab" data-tab="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Search
+            </button>
+            <button class="tab" data-tab="keyword">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+                Keyword
+            </button>
+            <button class="tab" data-tab="summary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Summary
+            </button>
+            <div class="tab-spacer"></div>
+            <select id="docSelector" class="doc-selector">
+                <option value="">All Documents</option>
+            </select>
+        </div>
+
+        <!-- Chat Tab -->
+        <div class="tab-content active" id="tab-chat">
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-welcome">
+                        <div class="welcome-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <path d="M9 13h6M9 17h4"/>
+                            </svg>
+                        </div>
+                        <h2>AI Document Intelligence</h2>
+                        <p>Upload a document and ask any question. AI will read, search, and answer with citations.</p>
+                        <div class="example-questions">
+                            <div class="example-label">Try asking:</div>
+                            <div class="example-chips">
+                                <button class="example-chip" data-q="What are the termination conditions?">What are the termination conditions?</button>
+                                <button class="example-chip" data-q="Summarize the key terms">Summarize the key terms</button>
+                                <button class="example-chip" data-q="What are the payment terms?">What are the payment terms?</button>
+                                <button class="example-chip" data-q="Who are the parties involved?">Who are the parties involved?</button>
+                                <button class="example-chip" data-q="项目的总体设计包含哪些内容？">项目的总体设计包含哪些内容？</button>
+                                <button class="example-chip" data-q="智慧公路的建设目标是什么？">智慧公路的建设目标是什么？</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <div class="chat-input-wrapper">
+                        <textarea id="chatInput" placeholder="Ask a question about your documents..." rows="1"></textarea>
+                        <button class="btn-send" id="sendBtn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Tab -->
+        <div class="tab-content" id="tab-search">
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search across all documents...">
+                    <button class="btn-search" id="searchBtn">Search</button>
+                </div>
+                <div class="search-results" id="searchResults">
+                    <div class="search-empty">
+                        <p>Enter a query to search across all documents</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keyword Locator Tab -->
+        <div class="tab-content" id="tab-keyword">
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="keywordInput" placeholder="Locate exact keyword / phrase, e.g. termination, 违约责任 ...">
+                    <button class="btn-search" id="keywordBtn">Locate</button>
+                </div>
+                <div class="keyword-options">
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="kwCaseSensitive"> Case-sensitive
+                    </label>
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="kwWholeWord"> Whole word (English)
+                    </label>
+                </div>
+                <div class="search-results" id="keywordResults">
+                    <div class="search-empty">
+                        <p>Enter a keyword to find every occurrence with its page location.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Tab -->
+        <div class="tab-content" id="tab-summary">
+            <div class="summary-container">
+                <div class="summary-header">
+                    <h2>Document Summary</h2>
+                    <p>Select a document to generate an AI summary</p>
+                </div>
+                <div class="summary-content" id="summaryContent">
+                    <div class="summary-empty">
+                        <p>Choose a document from the dropdown above to generate a summary.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- URL Modal -->
+<div class="modal-overlay" id="urlModal" style="display:none">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Import from URL</h3>
+            <button class="btn-icon" id="urlModalClose">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="text" id="urlInput" placeholder="https://example.com/article" class="modal-input">
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" id="urlModalCancel">Cancel</button>
+            <button class="btn-primary" id="urlModalSubmit">Import</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

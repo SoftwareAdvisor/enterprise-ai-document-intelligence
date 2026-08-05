@@ -1,0 +1,32 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+
+# ===== Virtual environment =====
+.venv/
+venv/
+env/
+
+# ===== Runtime data (uploaded docs, vector index) =====
+data/
+# keep the directory structure but ignore contents
+!data/.gitkeep
+
+# ===== Secrets / local config =====
+.env
+*.log
+server_pid.txt
+error_result.txt
+
+# ===== Editor / OS =====
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ===== WorkBuddy =====
+.workbuddy/
