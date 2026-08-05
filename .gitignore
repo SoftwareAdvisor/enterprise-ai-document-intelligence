@@ -12,8 +12,8 @@ venv/
 env/
 
 # ===== Runtime data (uploaded docs, vector index) =====
-data/
-# keep the directory structure but ignore contents
+# ignore contents of data/ but keep the directory (via .gitkeep)
+data/*
 !data/.gitkeep
 
 # ===== Secrets / local config =====
