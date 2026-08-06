@@ -5,7 +5,7 @@
       "name": "Run AI Doc Intelligence (port 8001)",
       "type": "python",
       "request": "launch",
-      "python": "E:\\WorkBuddy-Space\\2026-08-05-19-51-17\\ai-doc-intelligence\\.venv\\Scripts\\python.exe",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "program": "${workspaceFolder}/run.py",
       "console": "integratedTerminal",
       "env": {
@@ -18,7 +18,7 @@
       "name": "Run AI Doc Intelligence (port 8000)",
       "type": "python",
       "request": "launch",
-      "python": "E:\\WorkBuddy-Space\\2026-08-05-19-51-17\\ai-doc-intelligence\\.venv\\Scripts\\python.exe",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "program": "${workspaceFolder}/run.py",
       "console": "integratedTerminal",
       "env": {

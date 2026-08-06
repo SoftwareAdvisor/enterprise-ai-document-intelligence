@@ -1,5 +1,5 @@
 {
-  "python.defaultInterpreterPath": "E:\\WorkBuddy-Space\\2026-08-05-19-51-17\\ai-doc-intelligence\\.venv\\Scripts\\python.exe",
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
   "python.terminal.activateEnvironment": true,
   "python.analysis.extraPaths": ["${workspaceFolder}"],
   "python.analysis.typeCheckingMode": "basic",
