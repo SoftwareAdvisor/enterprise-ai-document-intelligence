@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run AI Doc Intelligence (port 8001)",
+      "type": "python",
+      "request": "launch",
+      "python": "E:\\WorkBuddy-Space\\2026-08-05-19-51-17\\ai-doc-intelligence\\.venv\\Scripts\\python.exe",
+      "program": "${workspaceFolder}/run.py",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "args": [],
+      "description": "启动 FastAPI 服务 (uvicorn, reload=False) -> http://localhost:8001"
+    },
+    {
+      "name": "Run AI Doc Intelligence (port 8000)",
+      "type": "python",
+      "request": "launch",
+      "python": "E:\\WorkBuddy-Space\\2026-08-05-19-51-17\\ai-doc-intelligence\\.venv\\Scripts\\python.exe",
+      "program": "${workspaceFolder}/run.py",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "args": ["--port", "8000"],
+      "description": "启动 FastAPI 服务 (uvicorn, reload=False) -> http://localhost:8000"
+    }
+  ]
+}

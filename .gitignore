@@ -24,9 +24,9 @@ error_result.txt
 
 # ===== Editor / OS =====
 .idea/
-.vscode/
 .DS_Store
 Thumbs.db
+# .vscode/ is kept intentionally so run/debug settings are shared
 
 # ===== WorkBuddy =====
 .workbuddy/
